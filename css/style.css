@@ -123,6 +123,7 @@ MEDIA QUERIES
 
 @media (display-mode: standalone) {
     footer p {
+        margin-right: 16px;
         margin-bottom: 16px;
     }
 }
