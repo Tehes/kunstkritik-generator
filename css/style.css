@@ -3,6 +3,7 @@
     --main-bg-color: hsl(0, 0%, 93.33%);
     --generator-bg: hsl(175.29, 100%, 40%);
     --font-color: hsl(0, 0%, 100%);
+    --icon-hover-filter: invert(0.2);
 }
 
 /*
@@ -46,11 +47,6 @@ a:link,
 a:visited {
     color: inherit;
     text-decoration: none;
-}
-
-a:hover,
-a:active {
-    text-decoration: underline;
 }
 
 :focus-visible {
@@ -108,8 +104,9 @@ footer img {
     filter: invert(0.4);
 }
 
-footer a:hover img {
-    filter: invert(0.2);
+footer a:active img {
+    opacity: 0.65;
+    transform: translateY(1px);
 }
 
 /*
@@ -118,10 +115,23 @@ MEDIA QUERIES
 -------------------------------------------------------------------
 */
 
+@media (hover: hover) {
+    footer a:hover:not(:active) img {
+        filter: var(--icon-hover-filter);
+    }
+}
+
+@media (display-mode: standalone) {
+    footer p {
+        margin-bottom: 16px;
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --main-bg-color: hsl(0, 0%, 13.33%);
         --font-color: hsl(0, 0%, 93.33%);
+        --icon-hover-filter: invert(0.8);
     }
 
     p {
@@ -130,9 +140,5 @@ MEDIA QUERIES
 
     footer img {
         filter: invert(0.6);
-    }
-
-    footer a:hover img {
-        filter: invert(0.8);
     }
 }
