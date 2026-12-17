@@ -1,3 +1,9 @@
+import words from "../data/words.json" with { type: "json" };
+import { initServiceWorker } from "./service-worker-manager.js";
+
+const USE_SERVICE_WORKER = true;
+const AUTO_RELOAD_ON_SW_UPDATE = true;
+
 /* ---------------------------------------------------------------------------------------
 Utility function to randomize letters in a string
 ---------------------------------------------------------------------------------------- */
@@ -20,80 +26,6 @@ Helper function to get a random integer between min and max (inclusive)
 function getRandomInteger(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-/* ---------------------------------------------------------------------------------------
-Data
----------------------------------------------------------------------------------------- */
-const words = [
-    [
-        "Das Œuvre",
-        "Das Substrat",
-        "Die Rhythmisierung",
-        "Der Pinselduktus",
-        "Der Mythos",
-        "Die Linearität",
-        "Die Komposition",
-        "Die Impression",
-        "Die Idealisierung",
-        "Der Gestus",
-        "Der Farbauftrag",
-        "Die Expression",
-        "Die Atmosphäre",
-        "Die Abstraktion",
-        "Die Ästhetik",
-    ],
-    [
-        "transzendiert",
-        "collagiert",
-        "illuminiert",
-        "intendiert",
-        "evoziert",
-        "manifestiert",
-        "moduliert",
-        "reflektiert",
-        "suggeriert",
-        "thematisiert",
-        "transformiert",
-        "reproduziert",
-        "verhandelt",
-        "zitiert",
-        "simuliert",
-    ],
-    [
-        "virtuell",
-        "tautologisch",
-        "informell",
-        "surreal",
-        "stringent",
-        "seriell",
-        "mimetisch",
-        "narrativ",
-        "hypothetisch",
-        "haptisch",
-        "fragmentarisch",
-        "hermetisch",
-        "figurativ",
-        "experimentell",
-        "assoziativ",
-    ],
-    [
-        "das Artifizielle",
-        "das Auratische",
-        "den Bildraum",
-        "das Eingeschriebene",
-        "das Erratische",
-        "das Existentielle",
-        "die Ikonographie",
-        "das Motivische",
-        "das Orgiastische",
-        "die Materialität",
-        "das Phantastische",
-        "die Relativität",
-        "das Selbstreflexive",
-        "das Kosmische",
-        "die Inszenierung",
-    ],
-];
 
 /* ---------------------------------------------------------------------------------------
 Main function: generate a random sentence and animate it via repeated shuffles
@@ -135,18 +67,23 @@ function init() {
     document.addEventListener("touchstart", () => {}, false);
 
     // Generate sentence once DOM is ready
-    window.addEventListener("DOMContentLoaded", generateSentence, false);
+    globalThis.addEventListener("DOMContentLoaded", generateSentence, false);
 
     // Generate a new sentence on click
     text.addEventListener("click", generateSentence, false);
+
+    initServiceWorker({
+        useServiceWorker: USE_SERVICE_WORKER,
+        autoReloadOnSwUpdate: AUTO_RELOAD_ON_SW_UPDATE,
+    });
 }
 
 /* ---------------------------------------------------------------------------------------
 Public members (exposed in window scope)
 ---------------------------------------------------------------------------------------- */
-window.kunstkritikGenerator = {
+globalThis.kunstkritikGenerator = {
     init,
     generateSentence,
 };
 
-window.kunstkritikGenerator.init();
+globalThis.kunstkritikGenerator.init();

@@ -1,24 +1,16 @@
 {
+    "fmt": {
+        "useTabs": true,
+        "indentWidth": 4,
+        "lineWidth": 120,
+        "singleQuote": false,
+        "semiColons": true
+    },
     "lint": {
         "rules": {
-            "tags": ["recommended"],
-            "include": [
-                "eqeqeq",
-                "camelcase"
-            ],
-            "exclude": [
-                "no-window",
-                "no-window-prefix"
+            "tags": [
+                "recommended"
             ]
         }
-    },
-    "fmt": {
-        "indentWidth": 4,
-        "lineWidth": 80,
-        "useTabs": false,
-        "singleQuote": false,
-        "proseWrap": "always",
-        "semiColons": true,
-        "include": ["js/"]
     }
 }
