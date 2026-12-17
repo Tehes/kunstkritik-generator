@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+    <rect width="64" height="64" fill="#eee"/>
+    <g fill="#00ccbc">
+        <rect x="15" y="17" width="33" height="6"/>
+        <rect x="15" y="25" width="26" height="6"/>
+        <rect x="15" y="33" width="20" height="6"/>
+        <rect x="15" y="41" width="37" height="6"/>
+    </g>
 </svg>
